@@ -112,11 +112,14 @@ python -c "import yaml, pathlib; yaml.safe_load(pathlib.Path('.github/workflows/
 Якщо `ci.sh` не має права на виконання:
 
 - Не вважати CI успішним.
-- Встановити прапорець Git без зміни вмісту файлу:
+- Встановити права у файловій системі та індексі Git:
 
 ```bash
-git update-index --chmod=+x ci.sh
+chmod +x ci.sh
+git update-index --add --chmod=+x ci.sh
 ```
+
+Для нового невідстежуваного файла опція `--add` потрібна; без неї Git повертає помилку `missing --add option`.
 
 - За наявності робочого checkout-припущення перевірити режим файлу локально:
 
@@ -157,3 +160,5 @@ Workflow:
 - на Windows запускає `ci.bat` через `cmd`;
 - завантажує `dist/` з унікальним іменем артефакту;
 - не містить secret credentials і прямих npm/node/tsc/vitest-команд у `run`.
+
+Створити `.github/workflows/ci.yml` — обов'язковий вихід цього skill. Якщо файл відсутній, створити каталог `.github/workflows/` і файл. Наявність файлу перевіряти через `test -f .github/workflows/ci.yml`; без цього крок не може бути успішним. Не завершувати workflow-крок із пропущеним або нествореним `ci.yml`.
