@@ -29,6 +29,8 @@ test -f ci.bat
 
 Створити або перевірити `.github/workflows/ci.yml` відповідно до вимог skill: тригери, matrix для Linux/Windows/macOS, setup-node, запуск CI-скриптів і завантаження `dist/` як artifact.
 
+Перед початком зміни перевірити, чи існує `.github/workflows/ci.yml`. Якщо файла немає, обов'язково створити каталог `.github/workflows/` та сам файл за прикладом із `.github/skills/github-actions/SKILL.md`; це не вважається необов'язковим або пропускним кроком. Не завершувати крок без перевірки `test -f .github/workflows/ci.yml`.
+
 ## Очікувані файли
 
 - `.github/workflows/ci.yml`
@@ -61,6 +63,18 @@ grep -E 'npm|node|tsc|vitest|token|password|secret' .github/workflows/ci.yml
 
 Результат другої перевірки має бути порожнім. У секціях `run` мають викликатися лише `./ci.sh` або `ci.bat`.
 
+## Обов'язкова перевірка виходу
+
+Після створення або перевірки виконати:
+
+```bash
+test -f .github/workflows/ci.yml
+python -c "import yaml, pathlib; yaml.safe_load(pathlib.Path('.github/workflows/ci.yml').read_text())"
+grep -E 'ubuntu-latest|windows-latest|macos-latest' .github/workflows/ci.yml
+```
+
+Усі три команди мають завершитися успішно. Якщо будь-яка перевірка не проходить, крок 4 має бути FAILED; не переходити до перевірки `check`.
+
 ## Повідомлення про помилку
 
 - Якщо `ci.sh` або `ci.bat` відсутні, зупинити виконання й показати відповідний шлях.
@@ -68,7 +82,14 @@ grep -E 'npm|node|tsc|vitest|token|password|secret' .github/workflows/ci.yml
 - Якщо matrix не містить усіх трьох ОС, доповнити або виправити лише потрібну секцію.
 - Якщо у `run` знайдено прямі команди npm/node/tsc/vitest, видалити їх із workflow і залишити виклик лише відповідного CI-скрипту.
 - Якщо виявлено secret credentials, видалити їх і не працювати з їхніми значеннями.
-- Для помилки виконуваного біту `ci.sh` встановити режим через `git update-index --chmod=+x ci.sh`.
+- Для помилки виконуваного біту `ci.sh` спочатку встановити локальний режим і потім режим в індексі:
+
+```bash
+chmod +x ci.sh
+git update-index --add --chmod=+x ci.sh
+```
+
+Опція `--add` потрібна для нового невідстежуваного файла; без неї команда повертає `missing --add option`.
 
 ## Ідемпотентність
 

@@ -115,3 +115,54 @@ Frontmatter: description, agent: build-engineer.
 5. Як оркестратор init обробляє помилки.
 6. Таблиця відповідності файлів ролям: agent -> .github/agents/, skills -> .github/skills/, commands -> .github/prompts/.
 7. Примітка, що використано формат VS Code Copilot (custom agents, prompt files, agent skills).
+
+13. Follow instructions in #prompt:init.prompt.md
+
+14. Follow instructions in #prompt:init.prompt.md with these arguments: дав таку помилку: Причина: команда git update-index --chmod=+x ci.sh для нового, невідстежуваного файла завершилася помилкою: cannot add to the index - missing --add option.
+Що виправити: виконати git update-index --add --chmod=+x ci.sh, потім повторно перевірити збірку, тест і вивід програми.
+Статус: FAILED
+
+. Проаналізуй причину і виправ ІНСТРУКЦІЇ в .github/skills/[...] або .github/prompts/[...], щоб агент генерував правильно. Не правь згенеровані файли напряму.
+
+15. Follow instructions in #prompt:check.prompt.md
+
+16. Follow instructions in #prompt:init.prompt.md with these arguments: дав таку помилку: | 1 | Наявність agent і skills | PASS |
+| 2 | Обов’язкові розділи skills | PASS |
+| 3 | Наявність усіх required-файлів проєкту | PASS |
+| 4 | npm ci та збірка tsc | PASS |
+| 5 | Vitest і тест BasicAddition | PASS |
+| 6 | Точний вивід Hello, World! | PASS |
+| 7 | Валідність GitHub Actions workflow | FAIL |
+| 8 | Відстежені build/dist/node_modules/secrets | PASS |
+| 9 | Правила .gitignore | PASS |
+
+Причина пункту 7: відсутній файл .github/workflows/ci.yml.
+
+Проаналізуй причину і виправ ІНСТРУКЦІЇ в .github/skills/[...] або .github/prompts/[...], щоб агент генерував правильно. Не правь згенеровані файли напряму.
+
+17. Follow instructions in #prompt:check.prompt.md
+
+18. Після виклику агента /check я отримала таку помилку:
+
+ 1 | Наявність agent і skills | PASS |
+| 2 | Обов’язкові розділи skills | PASS |
+| 3 | Наявність усіх required-файлів проєкту | PASS |
+| 4 | npm ci та збірка tsc | PASS |
+| 5 | Vitest і тест BasicAddition | PASS |
+| 6 | Точний вивід Hello, World! | PASS |
+| 7 | Валідність GitHub Actions workflow | FAIL |
+| 8 | Відстежені build/dist/node_modules/secrets | PASS |
+| 9 | Правила .gitignore | PASS |
+
+Причина пункту 7: відсутній файл .github/workflows/ci.yml.
+
+Виправ її будь ласка
+
+19. Follow instructions in #prompt:check.prompt.md
+
+20. Створи docs/usage.md: точні команди запуску агента (VS Code, Copilot Chat, агент build-engineer, /init, /check), локальної збірки і перевірки (./ci.sh на Linux/macOS, ci.bat на Windows), запуску hello (node dist/hello.js), запуску тестів (npm test), окремої збірки TypeScript (npm run build).
+
+21. # Виконуйте по черзі в корені репозиторію. Якщо git status показує інші файли проєкту, створені Copilot, додайте і їх.
+# Тимчасові каталоги збірки (див. .gitignore) не додавайте.
+git add src tests package.json package-lock.json tsconfig.json
+git commit -m "feat: hello world with Vitest"

@@ -35,7 +35,9 @@ agent: build-engineer
 
 4. Прочитати та виконати інструкції:
    - `.github/prompts/create-actions.prompt.md`
+   - Створити `.github/workflows/ci.yml`, якщо він відсутній.
    - Перевірити валідність workflow перед переходом.
+   - Крок 4 вважати PASSED лише якщо `test -f .github/workflows/ci.yml` повертає 0 та YAML/структура workflow проходять перевірку. Якщо файл все ще відсутній або невалідний, зупинити оркестрацію без переходу до кроку 5.
 
 5. Прочитати та виконати інструкції:
    - `.github/prompts/check.prompt.md`
